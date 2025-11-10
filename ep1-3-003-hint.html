@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>힌트 아코디언</title>
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #111; /* 어두운 배경 */
+      color: #f5f5f5;         /* 밝은 글씨 */
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 0 16px;
+    }
+
+    .accordion {
+      border-bottom: 1px solid #333; /* 구분선 어둡게 */
+    }
+
+    .accordion button {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: color 0.2s ease;
+      color: #f5f5f5;
+    }
+
+    .accordion button:hover {
+      color: #9ad1ff; /* 마우스 오버 색상 */
+    }
+
+    .panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding-left: 8px;
+      color: #ccc; /* 어두운 배경에서 읽기 편하게 */
+    }
+
+    .panel.open {
+      padding: 8px 0 16px 8px;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto 20px auto;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    /* ✅ 아코디언 안의 이미지 크기만 변경 */
+.accordion .panel img {
+  width: 100%;          /* 아코디언의 가로폭에 맞춰 자동 확장 */
+  max-width: none;      /* 기존의 최대폭 제한 해제 */
+  height: auto;         /* 비율 유지 */
+}
+
+  </style>
+</head>
+<body>
+  <img src="003.png" width="300">
+
+  <div class="accordion">
+    <button> 1단계 </button>
+    <div class="panel">
+      <p> 강아지가 저희에게 무언가 전하고 싶은 말이 있나 봅니다. <br>
+      <br>
+      하지만 그와 대화를 하려니 강아지 언어라 무슨 말을 하는지 모르겠네요.<br> 
+      <br> 
+      고양이 언어를 번역할 때와 마찬가지로 강아지 언어를 번역하면 됩니다.<br>
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button> 2단계 </button>
+    <div class="panel">
+      <p> 부록지를 보시면 냥멍언어번역기인 'MWORA-KANO'가 있습니다. <br>
+      <br>
+      사용방법에 따라서 먼저 고양이인 강아지가 말하는 문장을 가운데 빈칸에 적으시면 됩니다. <br>
+      <img src="003-1.png" width="300">
+      <br>
+      저희가 지금 번역해야하는 언어는 강아지 언어 이므로 2번 점선을 따라서 접어주고, 결과확인을 위해 3번 점선을 접어주세요. <br> 
+      <br> 
+      접었을때 글자위로 영어 알파벳이 적혀있는 칸이 포개집니다. <br>
+      포개어진 글자는 같은 위치에 포개진 알파벳을 의미합니다.<br>
+      <br>
+      진행록의 빈칸을 보시면 각각 해당하는 글자인 '월! → 으 → 릉 → 르 → 릉' 의 순서로 읽어주시면 됩니다.  <br> 
+      <br>
+      <img src="003-2.png" width="300">
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button>정답</button>
+    <div class="panel">
+      <p> THERE </p>
+    </div>
+  </div>
+
+
+  
+  <script>
+    const accordions = document.querySelectorAll('.accordion button');
+
+    accordions.forEach(button => {
+      button.addEventListener('click', () => {
+        const panel = button.nextElementSibling;
+        const isOpen = panel.classList.contains('open');
+
+        // 다른 패널 닫기
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.remove('open');
+          p.style.maxHeight = null;
+        });
+
+        // 클릭한 패널 열기
+        if (!isOpen) {
+          panel.classList.add('open');
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
